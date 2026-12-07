@@ -16,7 +16,7 @@ import subprocess
 import sys
 import warnings
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import IntEnum
 from fnmatch import fnmatch
 from pathlib import Path
@@ -554,7 +554,7 @@ class EnvReport:
     @_with_prefix
     def collect(self):
         """Run all collectors"""
-        self.collect_date = datetime.now(timezone.utc).isoformat()
+        self.collect_date = datetime.now(UTC).isoformat()
         self.collectors = {}
         for collector_class in sorted(
             self._collector_classes.values(), key=lambda cls: (cls.level, cls.name)
